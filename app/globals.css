@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2ecdf;
+  --foreground: #17202a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-mono: "Courier New", Courier, monospace;
+  --font-ledger: var(--font-literata);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 55, 42, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 34rem),
+    var(--background);
+  background-size:
+    28px 28px,
+    28px 28px,
+    auto,
+    auto;
+  color: var(--foreground);
+  font-family: var(--font-ibm-plex-sans), sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.font-ledger {
+  font-family: var(--font-literata), serif;
+}
+
+.loading-ribbon {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-ribbon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: ribbon-slide 1.6s linear infinite;
+}
+
+.stamp-pulse {
+  animation: stamp-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ribbon-slide {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes stamp-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-ribbon::after,
+  .stamp-pulse {
+    animation: none;
+  }
+}
